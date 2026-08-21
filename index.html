@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SG-FORPSD FILES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#111827}
+header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
+.nav{max-width:1180px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:22px}
+.logo{font-weight:900;font-size:22px;color:#111827}.nav a{color:#4b5563;text-decoration:none}.spacer{flex:1}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.dark{background:#111827;color:white}
+.hero{max-width:1180px;margin:28px auto;padding:40px 20px;text-align:center}
+.hero h1{font-size:42px;margin:10px 0}.hero p{color:#6b7280}
+.search{max-width:620px;margin:22px auto;display:flex;background:#fff;border:1px solid #ddd;border-radius:12px;overflow:hidden}
+.search input{flex:1;border:0;padding:15px;outline:0}.search button{border:0;padding:0 20px;background:#111827;color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:0 20px 50px}.section-title{display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #00000008}
+.thumb{height:150px;background:linear-gradient(135deg,#e5e7eb,#cbd5e1);display:flex;align-items:center;justify-content:center;font-weight:800;color:#64748b}
+.card-body{padding:15px}.card h3{margin:0 0 8px;font-size:16px}.meta{color:#6b7280;font-size:13px}.premium{display:inline-block;margin-top:12px;background:#111827;color:white;padding:7px 10px;border-radius:8px;font-size:12px}
+footer{background:#111827;color:#cbd5e1;text-align:center;padding:30px}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px}.modal-box{background:white;width:min(420px,100%);padding:25px;border-radius:16px}.modal input{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #d1d5db;border-radius:9px}
+.close{float:right;cursor:pointer}
+</style>
+</head>
+<body>
+<header><nav class="nav"><div class="logo">SG-FORPSD FILES</div><a href="#">Latest Uploads</a><a href="#categories">Categories</a><div class="spacer"></div><button class="btn dark" onclick="openLogin()">Admin Login</button></nav></header>
+<section class="hero">
+<h1>SG-FORPSD FILES</h1><p>Premium PSD, Flex, Banner & Digital Design Files</p>
+<div class="search"><input id="search" placeholder="Search design files..." oninput="filterCards()"><button>Search</button></div>
+</section>
+<main class="wrap">
+<div class="section-title"><h2>Latest Uploads</h2><span id="count"></span></div>
+<div class="grid" id="grid"></div>
+<h2 id="categories" style="margin-top:45px">Categories</h2>
+<div class="grid">
+<div class="card"><div class="card-body"><h3>Flex & Banner PSD</h3><div class="meta">Ready-to-edit designs</div></div></div>
+<div class="card"><div class="card-body"><h3>Wedding Designs</h3><div class="meta">Invitation & event templates</div></div></div>
+<div class="card"><div class="card-body"><h3>Business Designs</h3><div class="meta">Posters, flyers & ads</div></div></div>
+<div class="card"><div class="card-body"><h3>Temple & Event</h3><div class="meta">Festival and function designs</div></div></div>
+</div>
+</main>
+<footer>© 2026 SG-FORPSD FILES — Admin controlled website</footer>
+
+<div class="modal" id="login"><div class="modal-box"><span class="close" onclick="closeLogin()">✕</span><h2>Admin Login</h2><p>Only the site owner can access the admin area.</p><input id="email" placeholder="Admin email"><input id="pass" type="password" placeholder="Password"><button class="btn dark" onclick="adminLogin()">Login</button><p id="msg"></p></div></div>
+<script>
+const files=[
+["SG Flex Banner 001","Flex & Banner PSD"],["Wedding Invitation PSD","Wedding Designs"],
+["Business Poster 001","Business Designs"],["Temple Festival Banner","Temple & Event"],
+["Premium Flex Design 002","Flex & Banner PSD"],["Function Invitation","Wedding Designs"]
+];
+const grid=document.getElementById("grid");
+function render(list=files){grid.innerHTML=list.map(x=>`<article class="card"><div class="thumb">PSD PREVIEW</div><div class="card-body"><h3>${x[0]}</h3><div class="meta">${x[1]} · PSD</div><span class="premium">PREMIUM</span></div></article>`).join("");document.getElementById("count").textContent=list.length+" files";}
+function filterCards(){let q=document.getElementById("search").value.toLowerCase();render(files.filter(x=>x.join(" ").toLowerCase().includes(q)))}
+function openLogin(){document.getElementById("login").style.display="flex"} function closeLogin(){document.getElementById("login").style.display="none"}
+function adminLogin(){document.getElementById("msg").textContent="Demo login only. Connect a secure backend before using this in production.";document.getElementById("msg").style.color="#b45309"}
+render();
+</script>
+</body></html>
